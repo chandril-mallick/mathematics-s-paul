@@ -85,7 +85,7 @@ export const teacherHighlight = {
   rating: "5.0 ★ · 82 reviews",
   classes: "VIII–XII · JEE",
   location: "Ashoknagar",
-  photo: "/images/poster-redesigned.jpg?v=20261216-banner",
+  photo: "/images/teacher-sir.jpg?v=20261216-dp",
 };
 
 // Google review themes from the Business Profile (5.0, 82 reviews, all

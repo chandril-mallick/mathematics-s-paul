@@ -201,8 +201,8 @@ function TeacherHighlight() {
         decoding="async"
         src={teacherHighlight.photo}
         alt={`${teacherHighlight.name}, ${teacherHighlight.qualification}, Mathematics S. Pal, Ashoknagar`}
-        width={594}
-        height={894}
+        width={1076}
+        height={1100}
         loading="eager"
         className="h-[26rem] w-full object-cover object-top md:h-[30rem]"
       />
