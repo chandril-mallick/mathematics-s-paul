@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
-import { achieverRows, courses, filters, faqs, gallery, googleReviews, neetTopper, type Course } from "@/lib/data";
+import { courses, filters, faqs, gallery, googleReviews, teacherHighlight, type Course } from "@/lib/data";
 
 
 const NAV = [
   ["Home", "#home"],
   ["About", "#about"],
   ["Courses", "#courses"],
-  ["Results", "#results"],
+  ["Teacher", "#results"],
   ["Gallery", "#gallery"],
   ["Reviews", "#reviews"],
   ["Contact", "#contact"],
@@ -190,36 +190,35 @@ function Onboarding({ onDone }: { onDone: (destination?: string) => void }) {
   );
 }
 
-/* Teacher highlight — Sudipta Pal Sir, 11 years experience.
-   Flat solid-colour card: portrait left, rank + stats right;
-   stacks on mobile. Figures exactly as on the centre's poster. */
-function TopperHighlight() {
+/* Teacher highlight — Sudipta Pal Sir, 11 years experience, plus what
+   students praise on Google. No student achievements/toppers are shown:
+   none were provided, so none are invented. */
+function TeacherHighlight() {
   return (
     <article className="mx-auto mt-12 grid max-w-5xl items-center gap-8 text-left md:grid-cols-[340px_1fr] md:gap-12">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         decoding="async"
-        src={neetTopper.photo}
-        alt={`${neetTopper.name}, ${neetTopper.exam} topper of Mathematics S. Pal`}
+        src={teacherHighlight.photo}
+        alt={`${teacherHighlight.name}, ${teacherHighlight.qualification}, Mathematics S. Pal, Ashoknagar`}
         width={594}
         height={894}
         loading="eager"
         className="h-[26rem] w-full object-cover object-top md:h-[30rem]"
       />
       <div>
-        <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-amberx">★ Your Teacher · {neetTopper.exam}</p>
-        <h3 className="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl">{neetTopper.name}</h3>
-        <p className="mt-1 text-sm font-semibold text-cyansoft">Your hard work, our pride — heartiest congratulations!</p>
-        <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.2em] text-cyanx">All India Rank</p>
+        <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-amberx">★ Your Teacher · তোমার শিক্ষক</p>
+        <h3 className="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl">{teacherHighlight.name}</h3>
+        <p className="mt-1 text-sm font-semibold text-cyansoft">{teacherHighlight.qualification} — গণিত শেখো সহজে, ধাপে ধাপে।</p>
+        <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.2em] text-cyanx">Teaching Experience</p>
         <p className="font-display text-7xl font-extrabold leading-none text-white sm:text-8xl">
-          {neetTopper.rank}
-          <span className="ml-3 align-middle text-base font-extrabold uppercase tracking-wide text-amberx">{neetTopper.exam}</span>
+          {teacherHighlight.experience}
         </p>
         <dl className="mt-8 grid grid-cols-3 divide-x divide-white/15 border-t border-white/15 pt-6 text-center">
           {[
-            ["Marks", neetTopper.marks],
-            ["Percentile", neetTopper.percentile],
-            ["Category", neetTopper.category],
+            ["Google Rating", teacherHighlight.rating],
+            ["Classes", teacherHighlight.classes],
+            ["Centre", teacherHighlight.location],
           ].map(([label, value]) => (
             <div key={label} className="px-2">
               <dt className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-cyansoft">{label}</dt>
@@ -232,51 +231,24 @@ function TopperHighlight() {
   );
 }
 
-/* Result 2025 achievers: one student per card — photo on top, marks,
-   then name — in slow always-scrolling rows (Class 10 / Class 12 /
-   Competitive). Row duplicated once for a seamless loop; the copy is
-   aria-hidden. Pauses on hover/touch (CSS) so a name can be read. */
-function AchieverMarquee() {
-  const durations = ["62s", "56s", "44s"];
+/* What students praise — Google review themes (5.0, 82 reviews, all
+   5-star). Themes from the Business Profile, not invented quotes. */
+function ReviewThemes() {
   return (
-    <div className="mt-10 space-y-7 text-left">
-      {achieverRows.map((row, rowIdx) => (
-        <div key={row.title}>
-          <h3 className="mb-3 flex items-center gap-3 font-display text-sm font-extrabold uppercase tracking-[0.18em] text-amberx">
-            <span aria-hidden="true">★</span> {row.title}
-            <span className="h-px flex-1 bg-white/15" aria-hidden="true" />
-          </h3>
-          <div className="achiever-marquee -mx-4 px-4 sm:-mx-6 sm:px-6" aria-label={`${row.title} achievers`}>
-            <div
-              className={`achiever-track gap-3 sm:gap-4 ${rowIdx === 1 ? "reverse" : ""}`}
-              style={{ "--achiever-duration": durations[rowIdx] } as React.CSSProperties}
-            >
-              {[...row.items, ...row.items].map((s, i) => (
-                <article
-                  key={`${s.name}-${s.marks}-${i}`}
-                  aria-hidden={i >= row.items.length || undefined}
-                  className="w-[164px] shrink-0 text-center sm:w-[196px]"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    decoding="async"
-                    src={s.photo}
-                    alt={i < row.items.length ? `${s.name}, ${row.title}` : ""}
-                    width={320}
-                    height={320}
-                    loading="eager"
-                    className="mx-auto h-36 w-36 rounded-full object-cover ring-2 ring-amberx sm:h-44 sm:w-44"
-                  />
-                  <p className="mt-4 font-display text-xl font-extrabold leading-tight text-white sm:text-2xl">{s.marks}</p>
-                  <p className="mt-1 text-sm font-bold leading-snug text-white">{s.name}</p>
-                  <p className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-amberx">{s.tag ?? row.title}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      ))}
-      <p className="text-center text-xs font-semibold text-cyansoft">Classes at Mathematics S. Pal — hover or touch a row to pause and read.</p>
+    <div className="mx-auto mt-14 max-w-5xl text-left">
+      <h3 className="flex items-center gap-3 font-display text-sm font-extrabold uppercase tracking-[0.18em] text-amberx">
+        <span aria-hidden="true">★</span> What students praise on Google
+        <span className="h-px flex-1 bg-white/15" aria-hidden="true" />
+      </h3>
+      <ul className="mt-2 divide-y divide-white/15">
+        {googleReviews.map((theme) => (
+          <li key={theme.text} className="flex items-start gap-3 py-4">
+            <span className="mt-0.5 shrink-0 text-amberx" aria-hidden="true">★★★★★</span>
+            <span className="text-sm leading-relaxed text-cyansoft sm:text-base">{theme.text}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-xs font-semibold text-cyansoft">Google review themes from the centre's Business Profile — 5.0 stars, 82 reviews, every review 5-star.</p>
     </div>
   );
 }
@@ -436,9 +408,9 @@ export default function Site() {
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img decoding="async" src="/images/real-banner.jpg?v=20261216-real" alt="Mathematics S. Pal centre, Ashoknagar" className="aspect-[4/3] w-full object-cover object-center" loading="eager" />
+            <img decoding="async" src="/images/banner-redesigned.jpg?v=20261216-banner" alt="Mathematics S. Pal banner — Sudipta Pal Sir, Class 8 to 12 and JEE, Ashoknagar" className="aspect-[2080/1184] w-full bg-navy object-contain object-center" loading="eager" />
             <figcaption className="pt-3 text-xs font-semibold text-muted">
-              Classroom moments at Mathematics S. Pal, Ashoknagar.
+              Mathematics S. Pal, Ashoknagar — 11 years experience.
             </figcaption>
           </figure>
           <div>
@@ -465,9 +437,9 @@ export default function Site() {
       {/* TANMOY SIR (Section 3) */}
       <section data-section="3-teacher" id="teacher" className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16 lg:pb-24">
         <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
-          <figure className="relative min-h-[340px] sm:min-h-[460px]">
+          <figure className="relative aspect-[1344/1728] w-full">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img decoding="async" src="/images/real-poster.jpg?v=20261216-real" alt="Mathematics S. Pal poster — Sudipta Pal Sir, Class 8 to 12 and JEE" className="absolute inset-0 h-full w-full object-cover object-center" loading="eager" />
+            <img decoding="async" src="/images/poster-redesigned.jpg?v=20261216-banner" alt="Mathematics S. Pal poster — Sudipta Pal Sir, Class 8 to 12 and JEE" className="absolute inset-0 h-full w-full bg-white object-contain object-center" loading="eager" />
           </figure>
           <div className="px-1 sm:px-2">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-cyanx">Meet Your Mentors</p>
@@ -651,20 +623,20 @@ export default function Site() {
         <div className="lg:hidden"><CarouselControls targetRef={diagramsRailRef} label="subjects" /></div>
       </section>
 
-      {/* RESULTS (Section 8) */}
+      {/* TEACHER (Section 8) — Sir + review themes, no invented achievements */}
       <section data-section="8-results" id="results" className="bg-navy py-10 text-white lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="text-center text-xs font-bold uppercase tracking-[0.25em] text-amberx">Student Achievements</p>
-          <h2 className="mt-3 text-center font-display text-3xl font-extrabold sm:text-4xl">Our classes — আমাদের শ্রেণী</h2>
+          <p className="text-center text-xs font-bold uppercase tracking-[0.25em] text-amberx">Your Teacher · তোমার শিক্ষক</p>
+          <h2 className="mt-3 text-center font-display text-3xl font-extrabold sm:text-4xl">Learn directly from Sudipta Pal Sir</h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-cyansoft">
-Class 8 to Class 12 and JEE — confidence built chapter by chapter, through clarity, assessments and consistent practice.
+Class 8 to Class 12 and JEE, taught personally by Sir — confidence built chapter by chapter, through clarity, assessments and consistent practice.
           </p>
-          <TopperHighlight />
-          <AchieverMarquee />
+          <TeacherHighlight />
+          <ReviewThemes />
           <div className="mt-14 grid gap-x-8 gap-y-12 text-left sm:grid-cols-2 lg:grid-cols-4">
             <article>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img decoding="async" src="/images/real-banner.jpg?v=20261216-real" alt="Students at Mathematics S. Pal" loading="eager" className="aspect-[4/3] w-full object-cover object-top" />
+              <img decoding="async" src="/images/banner-redesigned.jpg?v=20261216-banner" alt="Mathematics S. Pal banner — Class 8 to 12 and JEE" loading="eager" className="aspect-[2080/1184] w-full bg-navy object-contain object-center" />
               <div className="pt-5">
                 <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-amberx">Classes 8–12 · Boards + Competitive</p>
                 <h3 className="mt-3 font-display text-xl font-extrabold leading-snug text-white">Your Path to Success</h3>
@@ -707,7 +679,7 @@ Class 8 to Class 12 and JEE — confidence built chapter by chapter, through cla
         <p className="eyebrow mx-auto flex w-fit bg-cyanx/10 text-cyanx">Photo Gallery</p>
         <h2 className="mt-3 text-center font-display text-3xl font-extrabold text-navy sm:text-4xl">Inside Mathematics S. Pal</h2>
         <div className="no-scrollbar snap-rail -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
-          {["All", "Students", "Events", "Achievements"].map((c) => (
+          {["All", "Students", "Events"].map((c) => (
             <button
               key={c}
               onClick={() => { setGalleryFilter(c); setLightbox(null); }}
@@ -745,9 +717,9 @@ Class 8 to Class 12 and JEE — confidence built chapter by chapter, through cla
               <div><p className="font-display text-2xl font-extrabold leading-none text-navy">5.0 <span className="text-lg text-amberx">★★★★★</span></p><p className="mt-1 text-xs font-bold text-muted">82 Google reviews · verify on Maps</p></div>
             </div>
           </div>
-          <p className="mt-3 max-w-2xl text-sm text-muted">Real reviews from our Google Business Profile (5.0 stars, 82 reviews) — supportive teachers, doubt-clearing, study materials and personal attention.</p>
+          <p className="mt-3 max-w-2xl text-sm text-muted">Review themes from our Google Business Profile (5.0 stars, 82 reviews) — supportive teachers, doubt-clearing and personal attention. Read the full reviews on Google.</p>
         </div>
-        <div ref={reviewsRailRef} className="rail mx-auto mt-8 max-w-7xl gap-8 px-4 pb-2 sm:px-6 lg:grid lg:grid-cols-3 lg:gap-x-10 lg:gap-y-12 lg:overflow-visible" aria-label="Real Google reviews">
+        <div ref={reviewsRailRef} className="rail mx-auto mt-8 max-w-7xl gap-8 px-4 pb-2 sm:px-6 lg:grid lg:grid-cols-3 lg:gap-x-10 lg:gap-y-12 lg:overflow-visible" aria-label="Google review themes">
           {googleReviews.map((review) => {
             const initials = review.name.split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase();
             return (
@@ -763,8 +735,8 @@ Class 8 to Class 12 and JEE — confidence built chapter by chapter, through cla
                   <GoogleG className="h-6 w-6 shrink-0" />
                 </div>
                 <p className="mt-4 text-amberx" aria-label="Rated 5 out of 5 stars">★★★★★</p>
-                <blockquote className="mt-2 flex-1 text-sm leading-relaxed text-ink">“{review.text}”</blockquote>
-                <p className="mt-4 flex items-center gap-2 border-t border-border pt-3 text-xs font-bold text-muted"><GoogleG className="h-4 w-4" /> Real Google review</p>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-ink">{review.text}</p>
+                <p className="mt-4 flex items-center gap-2 border-t border-border pt-3 text-xs font-bold text-muted"><GoogleG className="h-4 w-4" /> Google review theme</p>
               </article>
             );
           })}

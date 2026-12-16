@@ -12,7 +12,7 @@ export default function TermsPage() {
       <article className="mx-auto max-w-3xl rounded-3xl bg-white p-6 ring-1 ring-border sm:p-10">
         <Link href="/" className="text-sm font-extrabold text-cobalt underline-offset-4 hover:underline">← Back to home</Link>
         <h1 className="mt-5 font-display text-3xl font-extrabold text-navy sm:text-4xl">Terms</h1>
-        <p className="mt-3 text-sm font-semibold text-muted">Mathematics S. Pal · Basunagar, Ashoknagar, West Bengal 743222</p>
+        <p className="mt-3 text-sm font-semibold text-muted">Mathematics S. Pal · Kochuya More, Ashoknagar, West Bengal 743222</p>
         <div className="mt-8 space-y-6 leading-relaxed text-muted">
           <section>
             <h2 className="font-display text-xl font-extrabold text-navy">Courses &amp; admission</h2>
@@ -27,8 +27,8 @@ export default function TermsPage() {
             <p className="mt-2">The PhonePe, Google Pay, UPI and card options in Enroll Now are a demo checkout preview only: no real payment is taken, no transaction is processed with any bank or payment app, nothing is stored, and any “payment successful” screen or reference number is a preview. Never enter a real card number, CVV or UPI PIN on this website. Actual fee payment is arranged directly with the institute after confirmation.</p>
           </section>
           <section>
-            <h2 className="font-display text-xl font-extrabold text-navy">Results &amp; reviews</h2>
-            <p className="mt-2">Student results and Google review highlights shown on this site are presented as shared on the institute&apos;s Google Business Profile (5.0 stars, 119 reviews). Individual results vary with student effort and examination conditions; no rank or score is guaranteed.</p>
+            <h2 className="font-display text-xl font-extrabold text-navy">Reviews</h2>
+            <p className="mt-2">Google review themes shown on this site are taken from the centre&apos;s Google Business Profile (5.0 stars, 82 reviews). No student result, rank or score is claimed or guaranteed on this website.</p>
           </section>
           <section>
             <h2 className="font-display text-xl font-extrabold text-navy">Contact</h2>

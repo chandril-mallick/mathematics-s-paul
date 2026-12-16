@@ -68,43 +68,25 @@ export const faqs = [
 ];
 
 export const gallery = [
-  { src:"/images/real-banner.jpg?v=20261216-real", label:"Mathematics S. Pal — 11 years experience", category:"Events" },
-  { src:"/images/real-poster.jpg?v=20261216-real", label:"গণিত — Class 8 to 12 & JEE", category:"Students" },
+  { src:"/images/banner-redesigned.jpg?v=20261216-banner", label:"Mathematics S. Pal — 11 years experience", category:"Events" },
+  { src:"/images/poster-redesigned.jpg?v=20261216-banner", label:"গণিত — Class 8 to 12 & JEE", category:"Students" },
   { src:"/images/gallery-maths.jpg", label:"Mathematics practice & doubt-clearing", category:"Students" },
   { src:"/images/gallery-classroom.jpg", label:"Inside the classroom", category:"Students" },
   { src:"/images/gallery-board-revision.jpg", label:"Board revision & mock tests", category:"Events" },
 ];
 
-export type Achiever = { name: string; marks: string; photo: string; tag?: string };
-const a = (name: string, marks: string, photo: string, tag?: string): Achiever =>
-  ({ name, marks, photo, tag });
-
-// Highlight card: the teacher himself — 11 years experience (centre poster).
-export const neetTopper = {
+// Teacher highlight: Sudipta Pal Sir himself — 11 years experience
+// (centre poster). No student results/toppers are claimed anywhere:
+// none were provided by the centre, so none are invented.
+export const teacherHighlight = {
   name: "Sudipta Pal Sir",
-  exam: "B.Sc. Hons. (Mathematics)",
-  rank: "11 Years",
-  marks: "5.0 ★ · 82 reviews",
-  percentile: "VIII–XII · JEE",
-  category: "Ashoknagar",
-  photo: "/images/real-poster.jpg?v=20261216-real",
+  qualification: "B.Sc. Hons. (Mathematics)",
+  experience: "11 Years",
+  rating: "5.0 ★ · 82 reviews",
+  classes: "VIII–XII · JEE",
+  location: "Ashoknagar",
+  photo: "/images/poster-redesigned.jpg?v=20261216-banner",
 };
-
-export const achieverRows: { title: string; items: Achiever[] }[] = [
-  { title: "Classes · শ্রেণী", items: [
-    a("অষ্টম শ্রেণী", "Class 8 · Maths + Science", "/images/gallery-maths.jpg"),
-    a("নবম শ্রেণী", "Class 9 · Mathematics", "/images/gallery-classroom.jpg"),
-    a("দশম শ্রেণী", "Class 10 · Board Maths", "/images/gallery-board-revision.jpg"),
-    a("একাদশ শ্রেণী", "Class 11 · Higher Maths", "/images/gallery-students.jpg"),
-    a("দ্বাদশ শ্রেণী", "Class 12 · Higher Maths", "/images/about-students.jpg"),
-  ]},
-  { title: "Competitive · JEE", items: [
-    a("JEE Main", "Mathematics", "/images/mascot-jee.jpg"),
-    a("JEE Advanced", "Mathematics", "/images/hero-mascot.jpg"),
-    a("CBSE Special", "Special Classes", "/images/mascot-boards.jpg"),
-    a("ICSE Special", "Special Classes", "/images/real-banner.jpg?v=20261216-real"),
-  ]},
-];
 
 // Google review themes from the Business Profile (5.0, 82 reviews, all
 // 5-star), collected 16 Dec 2026. Themes, not invented quotes.
