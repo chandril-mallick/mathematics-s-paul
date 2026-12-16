@@ -76,19 +76,6 @@ export const gallery = [
   { src:"/images/gallery-students.jpg", label:"Students learning together", category:"Students" },
 ];
 
-// Teacher highlight: Sudipta Pal Sir himself — 11 years experience
-// (centre poster). No student results/toppers are claimed anywhere:
-// none were provided by the centre, so none are invented.
-export const teacherHighlight = {
-  name: "Sudipta Pal Sir",
-  qualification: "B.Sc. Hons. (Mathematics)",
-  experience: "11 Years",
-  rating: "5.0 ★ · 82 reviews",
-  classes: "VIII–XII · JEE",
-  location: "Ashoknagar",
-  photo: "/images/teacher-sir.jpg?v=20261216-dp",
-};
-
 // Real named Google reviews from the Business Profile (5.0, 82 reviews,
 // all 5-star), collected 16 Dec 2026. Aahir Roy and Dipanjan Dutta
 // texts are exact excerpts visible on the profile; other reviewers are

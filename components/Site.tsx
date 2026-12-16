@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
-import { courses, filters, faqs, gallery, googleReviews, teacherHighlight, type Course } from "@/lib/data";
+import { courses, filters, faqs, gallery, googleReviews, type Course } from "@/lib/data";
 
 
 const NAV = [
   ["Home", "#home"],
   ["About", "#about"],
   ["Courses", "#courses"],
-  ["Teacher", "#results"],
+  ["Teacher", "#teacher"],
   ["Gallery", "#gallery"],
   ["Reviews", "#reviews"],
   ["Contact", "#contact"],
@@ -190,47 +190,6 @@ function Onboarding({ onDone }: { onDone: (destination?: string) => void }) {
   );
 }
 
-/* Teacher highlight — Sudipta Pal Sir, 11 years experience, plus what
-   students praise on Google. No student achievements/toppers are shown:
-   none were provided, so none are invented. */
-function TeacherHighlight() {
-  return (
-    <article className="mx-auto mt-12 grid max-w-5xl items-center gap-8 text-left md:grid-cols-[340px_1fr] md:gap-12">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        decoding="async"
-        src={teacherHighlight.photo}
-        alt={`${teacherHighlight.name}, ${teacherHighlight.qualification}, Mathematics S. Pal, Ashoknagar`}
-        width={1076}
-        height={1100}
-        loading="eager"
-        className="h-[26rem] w-full object-cover object-top md:h-[30rem]"
-      />
-      <div>
-        <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-amberx">★ Your Teacher · তোমার শিক্ষক</p>
-        <h3 className="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl">{teacherHighlight.name}</h3>
-        <p className="mt-1 text-sm font-semibold text-cyansoft">{teacherHighlight.qualification} — গণিত শেখো সহজে, ধাপে ধাপে।</p>
-        <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.2em] text-cyanx">Teaching Experience</p>
-        <p className="font-display text-7xl font-extrabold leading-none text-white sm:text-8xl">
-          {teacherHighlight.experience}
-        </p>
-        <dl className="mt-8 grid grid-cols-3 divide-x divide-white/15 border-t border-white/15 pt-6 text-center">
-          {[
-            ["Google Rating", teacherHighlight.rating],
-            ["Classes", teacherHighlight.classes],
-            ["Centre", teacherHighlight.location],
-          ].map(([label, value]) => (
-            <div key={label} className="px-2">
-              <dt className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-cyansoft">{label}</dt>
-              <dd className="mt-1 font-display text-base font-extrabold text-white sm:text-xl">{value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </article>
-  );
-}
-
 /* Real reviews from our students — Google review themes (5.0, 82 reviews, all
    5-star). Themes from the Business Profile, not invented quotes. */
 function ReviewThemes() {
@@ -387,8 +346,8 @@ export default function Site() {
           <div className="relative">
             <figure>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img decoding="async" src="/images/hero-mascot.jpg?v=20261216-hero" alt="Mathematics S. Pal mascot banner — Maths, JEE and Boards" className="aspect-[4/3] w-full object-cover object-center" loading="eager" fetchPriority="high" />
-              <figcaption className="pt-3 text-xs font-semibold text-muted">JEE Main · JEE Advanced preparation with small batches and personal attention in Ashoknagar — ★ 5.0 · 82 Google reviews</figcaption>
+              <img decoding="async" src="/images/hero-sir.jpg?v=20261216-herosir" alt="Sudipta Pal Sir with students — Mathematics, JEE and Boards at Mathematics S. Pal, Ashoknagar" width={1400} height={1050} className="aspect-[4/3] w-full bg-navy object-contain object-center" loading="eager" fetchPriority="high" />
+              <figcaption className="pt-3 text-xs font-semibold text-muted">Learn Mathematics directly from Sudipta Pal Sir — JEE Main · JEE Advanced · Boards, Ashoknagar — ★ 5.0 · 82 Google reviews</figcaption>
             </figure>
           </div>
         </div>
@@ -623,15 +582,14 @@ export default function Site() {
         <div className="lg:hidden"><CarouselControls targetRef={diagramsRailRef} label="subjects" /></div>
       </section>
 
-      {/* TEACHER (Section 8) — Sir + review themes, no invented achievements */}
+      {/* REVIEWS + PATH (Section 8) — duplicate mentor section removed; Google reviews kept */}
       <section data-section="8-results" id="results" className="bg-navy py-10 text-white lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="text-center text-xs font-bold uppercase tracking-[0.25em] text-amberx">Your Teacher · তোমার শিক্ষক</p>
-          <h2 className="mt-3 text-center font-display text-3xl font-extrabold sm:text-4xl">Learn directly from Sudipta Pal Sir</h2>
+          <p className="text-center text-xs font-bold uppercase tracking-[0.25em] text-amberx">Student Trust · ছাত্রদের আস্থা</p>
+          <h2 className="mt-3 text-center font-display text-3xl font-extrabold sm:text-4xl">What our students say on Google</h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-cyansoft">
-Class 8 to Class 12 and JEE, taught personally by Sir — confidence built chapter by chapter, through clarity, assessments and consistent practice.
+5.0 stars from 82 Google reviews — supportive teaching, clear concepts and personal attention, chapter by chapter.
           </p>
-          <TeacherHighlight />
           <ReviewThemes />
           <div className="mt-14 grid gap-x-8 gap-y-12 text-left sm:grid-cols-2 lg:grid-cols-4">
             <article>
