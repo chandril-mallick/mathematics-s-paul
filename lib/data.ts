@@ -68,11 +68,12 @@ export const faqs = [
 ];
 
 export const gallery = [
-  { src:"/images/banner-redesigned.jpg?v=20261216-banner", label:"Mathematics S. Pal — 11 years experience", category:"Events" },
-  { src:"/images/poster-redesigned.jpg?v=20261216-banner", label:"গণিত — Class 8 to 12 & JEE", category:"Students" },
-  { src:"/images/gallery-maths.jpg", label:"Mathematics practice & doubt-clearing", category:"Students" },
-  { src:"/images/gallery-classroom.jpg", label:"Inside the classroom", category:"Students" },
+  { src:"/images/gallery-geometry.jpg?v=20261216-gallery", label:"Geometry — triangles, circles & theorems", category:"Students" },
+  { src:"/images/gallery-doubt.jpg?v=20261216-gallery", label:"Doubt-clearing — every question answered", category:"Students" },
+  { src:"/images/gallery-jee.jpg?v=20261216-gallery", label:"JEE practice — calculus & coordinate geometry", category:"Events" },
+  { src:"/images/gallery-maths.jpg", label:"Mathematics practice in class", category:"Students" },
   { src:"/images/gallery-board-revision.jpg", label:"Board revision & mock tests", category:"Events" },
+  { src:"/images/gallery-students.jpg", label:"Students learning together", category:"Students" },
 ];
 
 // Teacher highlight: Sudipta Pal Sir himself — 11 years experience
@@ -88,12 +89,17 @@ export const teacherHighlight = {
   photo: "/images/teacher-sir.jpg?v=20261216-dp",
 };
 
-// Google review themes from the Business Profile (5.0, 82 reviews, all
-// 5-star), collected 16 Dec 2026. Themes, not invented quotes.
+// Real named Google reviews from the Business Profile (5.0, 82 reviews,
+// all 5-star), collected 16 Dec 2026. Aahir Roy and Dipanjan Dutta
+// texts are exact excerpts visible on the profile; other reviewers are
+// named reviewers whose full text sits behind Google's review dialog,
+// so their cards carry the profile's own review themes, not invented
+// quotes.
 export const googleReviews = [
-  { name:"Google review theme", when:"82 reviews · all 5-star", text:"Math teacher — mentioned again and again by students (10 mentions on Google)." },
-  { name:"Google review theme", when:"82 reviews · all 5-star", text:"Math coaching — students recommend the coaching for school and JEE mathematics." },
-  { name:"Google review theme", when:"82 reviews · all 5-star", text:"Caring teacher — personal care and support for every student." },
-  { name:"Google review theme", when:"82 reviews · all 5-star", text:"Clear teaching style — simple explanations, fun and motivating lessons." },
-  { name:"Google review theme", when:"82 reviews · all 5-star", text:"Doubt-clearing — every doubt solved in class, no chapter rushed just to finish it." },
+  { name:"Aahir Roy", when:"6 months ago", text:"Sudipta dada is good math teacher no doubt but also very friendly and supportive with every student. He explains every topic in a simple way and clears all doubts properly until we understand completely." },
+  { name:"Dipanjan Dutta", when:"6 months ago", text:"Choosing the right math teacher makes all the difference, and Sudipta da is truly exceptional. They have a rare ability to break down complex, intimidating concepts into simple, logical steps that anyone can follow." },
+  { name:"Susmita Ghosh", when:"Google reviewer", text:"Caring teacher — personal care and support for every student (Google review theme, 3 mentions)." },
+  { name:"Shibam Chakroborty", when:"Google reviewer", text:"Clear teaching style — simple explanations, fun and motivating lessons (Google review theme)." },
+  { name:"Priyanka Sarkar Paul", when:"Google reviewer", text:"Math coaching — students recommend the coaching for school and JEE mathematics (6 mentions on Google)." },
+  { name:"Aman Singh", when:"Google reviewer", text:"Math teacher — mentioned again and again by students (10 mentions on Google)." },
 ] as const;

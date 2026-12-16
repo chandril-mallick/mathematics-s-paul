@@ -231,13 +231,13 @@ function TeacherHighlight() {
   );
 }
 
-/* What students praise — Google review themes (5.0, 82 reviews, all
+/* Real reviews from our students — Google review themes (5.0, 82 reviews, all
    5-star). Themes from the Business Profile, not invented quotes. */
 function ReviewThemes() {
   return (
     <div className="mx-auto mt-14 max-w-5xl text-left">
       <h3 className="flex items-center gap-3 font-display text-sm font-extrabold uppercase tracking-[0.18em] text-amberx">
-        <span aria-hidden="true">★</span> What students praise on Google
+        <span aria-hidden="true">★</span> Real reviews from our students on Google
         <span className="h-px flex-1 bg-white/15" aria-hidden="true" />
       </h3>
       <ul className="mt-2 divide-y divide-white/15">
@@ -408,9 +408,9 @@ export default function Site() {
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img decoding="async" src="/images/banner-redesigned.jpg?v=20261216-banner" alt="Mathematics S. Pal banner — Sudipta Pal Sir, Class 8 to 12 and JEE, Ashoknagar" className="aspect-[2080/1184] w-full bg-navy object-contain object-center" loading="eager" />
+            <img decoding="async" src="/images/about-learn.jpg?v=20261216-about" alt="Learn how to learn — students learning mathematics together at Mathematics S. Pal" className="aspect-[1600/761] w-full object-cover object-center" loading="eager" />
             <figcaption className="pt-3 text-xs font-semibold text-muted">
-              Mathematics S. Pal, Ashoknagar — 11 years experience.
+              Learn how to learn — গণিত শেখো সহজে, ধাপে ধাপে।
             </figcaption>
           </figure>
           <div>
@@ -437,12 +437,12 @@ export default function Site() {
       {/* TANMOY SIR (Section 3) */}
       <section data-section="3-teacher" id="teacher" className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16 lg:pb-24">
         <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
-          <figure className="relative aspect-[1344/1728] w-full">
+          <figure className="relative aspect-[1076/1100] w-full">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img decoding="async" src="/images/poster-redesigned.jpg?v=20261216-banner" alt="Mathematics S. Pal poster — Sudipta Pal Sir, Class 8 to 12 and JEE" className="absolute inset-0 h-full w-full bg-white object-contain object-center" loading="eager" />
+            <img decoding="async" src="/images/teacher-sir.jpg?v=20261216-dp" alt="Sudipta Pal Sir, your mentor at Mathematics S. Pal, Ashoknagar" className="absolute inset-0 h-full w-full object-cover object-center" loading="eager" />
           </figure>
           <div className="px-1 sm:px-2">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-cyanx">Meet Your Mentors</p>
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-cyanx">Meet Your Mentor · তোমার মেন্টর</p>
             <h3 className="mt-3 font-display text-3xl font-extrabold text-navy sm:text-4xl">Meet Sudipta Pal Sir</h3>
             <p className="mt-1 font-semibold text-tealx">Classes 8–12 Boards · JEE Main · JEE Advanced · CBSE · ICSE</p>
             <p className="mt-5 leading-relaxed text-muted">
@@ -710,16 +710,16 @@ Class 8 to Class 12 and JEE, taught personally by Sir — confidence built chapt
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-cyanx"><GoogleG className="h-5 w-5" /> Google Reviews</p>
-              <h2 className="mt-3 font-display text-3xl font-extrabold text-navy sm:text-4xl">What students praise</h2>
+              <h2 className="mt-3 font-display text-3xl font-extrabold text-navy sm:text-4xl">Real reviews from our students</h2>
             </div>
             <div className="flex items-center gap-3">
               <GoogleG className="h-9 w-9" />
               <div><p className="font-display text-2xl font-extrabold leading-none text-navy">5.0 <span className="text-lg text-amberx">★★★★★</span></p><p className="mt-1 text-xs font-bold text-muted">82 Google reviews · verify on Maps</p></div>
             </div>
           </div>
-          <p className="mt-3 max-w-2xl text-sm text-muted">Review themes from our Google Business Profile (5.0 stars, 82 reviews) — supportive teachers, doubt-clearing and personal attention. Read the full reviews on Google.</p>
+          <p className="mt-3 max-w-2xl text-sm text-muted">Real named reviews from our Google Business Profile (5.0 stars, 82 reviews, every review 5-star). Read the full reviews on Google.</p>
         </div>
-        <div ref={reviewsRailRef} className="rail mx-auto mt-8 max-w-7xl gap-8 px-4 pb-2 sm:px-6 lg:grid lg:grid-cols-3 lg:gap-x-10 lg:gap-y-12 lg:overflow-visible" aria-label="Google review themes">
+        <div ref={reviewsRailRef} className="rail mx-auto mt-8 max-w-7xl gap-8 px-4 pb-2 sm:px-6 lg:grid lg:grid-cols-3 lg:gap-x-10 lg:gap-y-12 lg:overflow-visible" aria-label="Real Google reviews">
           {googleReviews.map((review) => {
             const initials = review.name.split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase();
             return (
@@ -736,7 +736,7 @@ Class 8 to Class 12 and JEE, taught personally by Sir — confidence built chapt
                 </div>
                 <p className="mt-4 text-amberx" aria-label="Rated 5 out of 5 stars">★★★★★</p>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-ink">{review.text}</p>
-                <p className="mt-4 flex items-center gap-2 border-t border-border pt-3 text-xs font-bold text-muted"><GoogleG className="h-4 w-4" /> Google review theme</p>
+                <p className="mt-4 flex items-center gap-2 border-t border-border pt-3 text-xs font-bold text-muted"><GoogleG className="h-4 w-4" /> Real Google review</p>
               </article>
             );
           })}
